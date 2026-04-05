@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Diagnostics;
 
 class SayaMusicTrack
 {
@@ -10,6 +9,16 @@ class SayaMusicTrack
 
     public SayaMusicTrack(string title)
     {
+        if (string.IsNullOrEmpty(title))
+        {
+            throw new Exception("Title tidak boleh kosong.");
+        }
+
+        if (title.Length > 100)
+        {
+            throw new Exception("Title tidak boleh lebih dari 100 karakter.");
+        }
+
         string placeholder = "";
         for (int i = 0; i < 5; i++)
         {
@@ -23,9 +32,17 @@ class SayaMusicTrack
 
     public void IncreasePlayCount(int count)
     {
-        int currentPlayCount = int.Parse(this.playCount);
-        int addedPlayCount = currentPlayCount + count;
-        this.playCount = addedPlayCount.ToString();
+        if (count > 10000000)
+        {
+            throw new Exception("Jumlah count tidak boleh lebih dari 10.000.000");
+        }
+
+        checked
+        {
+            int currentPlayCount = int.Parse(this.playCount);
+            int addedPlayCount = currentPlayCount + count;
+            this.playCount = addedPlayCount.ToString();
+        }
     }
 
     public void PrintTrackDetails()
@@ -40,14 +57,16 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        SayaMusicTrack track1 = new SayaMusicTrack("Shape of My Heart");
-        track1.IncreasePlayCount(12360000);
-        track1.PrintTrackDetails();
+        {
+            SayaMusicTrack track1 = new SayaMusicTrack("Shape of My Heart");
+            track1.IncreasePlayCount(12360000);
+            track1.PrintTrackDetails();
 
-        Console.WriteLine();
+            Console.WriteLine();
 
-        SayaMusicTrack track2 = new SayaMusicTrack("Multo");
-        track2.IncreasePlayCount(564000000);
-        track2.PrintTrackDetails();
+            SayaMusicTrack track2 = new SayaMusicTrack("Multo");
+            track2.IncreasePlayCount(564000000);
+            track2.PrintTrackDetails();
+        }
     }
 }
